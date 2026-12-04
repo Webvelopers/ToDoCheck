@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">ToDoCheck</title>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#1f6f8b" />
+  <path d="M18 33l9 9 19-20" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
