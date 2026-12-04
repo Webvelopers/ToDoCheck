@@ -1,5 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
   <title id="title">ToDoCheck</title>
-  <rect x="4" y="4" width="56" height="56" rx="14" fill="#1f6f8b" />
-  <path d="M18 33l9 9 19-20" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <defs>
+    <!-- Deep night-blue tile with a soft light from the top left. -->
+    <linearGradient id="tile" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#1d3478" />
+      <stop offset="0.5" stop-color="#101c45" />
+      <stop offset="1" stop-color="#070c22" />
+    </linearGradient>
+    <radialGradient id="light" cx="0.2" cy="0.08" r="0.75">
+      <stop offset="0" stop-color="#5b8cff" stop-opacity="0.45" />
+      <stop offset="1" stop-color="#5b8cff" stop-opacity="0" />
+    </radialGradient>
+    <!-- Fresh mint-to-cyan check. -->
+    <linearGradient id="check" gradientUnits="userSpaceOnUse" x1="21" y1="40" x2="49" y2="16">
+      <stop offset="0" stop-color="#3ff0b0" />
+      <stop offset="0.55" stop-color="#2fd6e8" />
+      <stop offset="1" stop-color="#5aa8ff" />
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.4" />
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="14.5" fill="url(#tile)" />
+  <rect width="64" height="64" rx="14.5" fill="url(#light)" />
+  <rect x="0.5" y="0.5" width="63" height="63" rx="14" fill="none" stroke="#ffffff" stroke-opacity="0.14" />
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(32 33) scale(1.08) translate(-32 -32)">
+    <!-- The box, open at the top-right corner where the check breaks out. -->
+    <path d="M32 19.5H23a7 7 0 0 0-7 7v11a7 7 0 0 0 7 7h11a7 7 0 0 0 7-7v-6" stroke="#ffffff" stroke-opacity="0.94" stroke-width="4" />
+    <path d="M22.5 31.5l7.2 7.2L48.5 17.5" stroke="#3ff0b0" stroke-opacity="0.55" stroke-width="6" filter="url(#glow)" />
+    <path d="M22.5 31.5l7.2 7.2L48.5 17.5" stroke="url(#check)" stroke-width="5.6" />
+  </g>
 </svg>

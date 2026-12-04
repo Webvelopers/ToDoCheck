@@ -4,22 +4,22 @@
     <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39;; font-src &#39;self&#39;; connect-src &#39;self&#39;; worker-src &#39;self&#39;; manifest-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;none&#39;; require-trusted-types-for &#39;script&#39;; trusted-types todocheck-sw">
 
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="ToDoCheck: tareas y listas de verificación locales, sin conexión." />
-    <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#dce8fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1b36" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>ToDoCheck</title>
     <script src="./theme-preboot.js"></script>
     <link rel="stylesheet" href="./critical.css" />
-    <script type="module" crossorigin src="./app.B0JGN7o0.js"></script>
-    <link rel="stylesheet" crossorigin href="./app.9aBzGdJh.css">
+    <script type="module" crossorigin src="./app.BFXcTZlL.js"></script>
+    <link rel="stylesheet" crossorigin href="./app.Dd1BI8bY.css">
   </head>
-  <body class="min-h-screen bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-    <a class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-slate-900" href="#main-content">Saltar al contenido principal</a>
-    <main id="main-content" class="mx-auto max-w-2xl p-6" tabindex="-1">
-      <h1 class="text-2xl font-semibold">ToDoCheck</h1>
-      <p id="app-status" class="mt-2 text-slate-600 dark:text-slate-300" role="status">Preparando…</p>
-    </main>
+  <body>
+    <div id="app" class="app">
+      <main id="main-content" class="app-main" tabindex="-1">
+        <p class="boot" role="status">Preparando…</p>
+      </main>
+    </div>
   </body>
 </html>

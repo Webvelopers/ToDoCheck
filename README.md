@@ -11,15 +11,7 @@ This repository contains the ready-to-run production build: static files only, n
 
 ## Status
 
-Version `0.0.3-dev` is a development preview. It opens, works offline, and shows `Listo. Las tareas y listas de verificación llegarán pronto.` ("Ready. Tasks and checklists are coming soon."). The screens arrive step by step:
-
-| Version | Adds |
-| --- | --- |
-| 0.1 | PIN unlock screen and encrypted storage |
-| 0.2 | Tasks |
-| 0.3 | Checklists |
-| 0.4 | Settings and encrypted backups |
-| 0.5 | Statistics |
+Version `0.0.4-dev` is a development preview with the full interface: PIN screen, tasks, checklists and options (theme, security, encrypted backups, delete all data). Statistics are planned for version 0.5.
 
 ## Run It on Your Computer
 
@@ -46,13 +38,13 @@ For the best protection, have the host send the security headers the app expects
 - Browsers that support installable web apps can install it (for example, the install icon in the address bar of Chrome or Edge, or **Add to Home Screen** in Safari on iOS).
 - A new version never replaces an open session: it takes effect after every app window or tab has been closed.
 
-### How It Will Work
+### How It Works
 
-The following describes the planned workflow of the upcoming versions.
-
-1. **First start:** choose a PIN of 6 to 12 digits. Each time you open the app, unlock it with that PIN. The app locks itself after a period of inactivity.
-2. **Tasks:** add a task with a title, optional notes, a priority, and an optional due date. Mark it as done, or reopen it. Deleting asks for confirmation.
-3. **Checklists:** create a list and add up to 200 items in any order. Check items as you go and follow the progress (for example, 3 of 5). When you are done, **reset** the list: all checks are cleared, the items stay, and the run counter goes up by one.
+1. **First start:** create a 6-digit PIN and repeat it. Each time you open the app, unlock it with that PIN. The app locks itself after a period of inactivity (5 minutes by default).
+2. **Wrong PINs:** after the third mistake, the next attempt waits 30 seconds, then 1, 5, 15 and 30 minutes, then 1 hour. The wait continues after a reload; only the right PIN resets it.
+3. **Tareas (tasks):** press **+** to add a task with a title, optional notes, a priority, an optional due date and a status. The tiles at the top filter pending, in-progress and completed tasks; tap a task's circle to move it forward, tap the task to edit or delete it.
+4. **Listas (checklists):** create a list and add up to 200 items. Check items as you go and follow the progress ring. When you are done, **reset** the list: all checks are cleared, the items stay, and the run counter goes up by one.
+5. **Opciones (options):** choose the theme (Sol, Luna or Tierra, kept after a reload), change the PIN, set the auto-lock time, export or import an encrypted backup, or delete all data.
 
 > **Keep your PIN safe.** The PIN is never stored. If you forget it, your data cannot be recovered without a backup.
 
@@ -61,7 +53,9 @@ The following describes the planned workflow of the upcoming versions.
 - Everything stays in your browser's storage on this device. Nothing is sent to a server, and there is no account, tracking, or telemetry.
 - Your data is encrypted (AES-GCM 256) and unlocked with your PIN. A short PIN protects against casual access to the device, not against someone who copies your browser profile; a longer PIN is stronger.
 - Data is stored per browser and per site address. Another browser, another device, or another address (for example `localhost` instead of `127.0.0.1`) starts empty.
-- Clearing the browser's site data deletes your tasks and checklists. Encrypted backups are planned for version 0.4.
+- A backup file is encrypted with its own 6-digit PIN. Keep the file somewhere safe: whoever gets it can try every PIN offline.
+- The failed-PIN counter and the chosen theme are stored without encryption, because they are needed before unlocking. They contain none of your tasks or checklists.
+- Clearing the browser's site data deletes your tasks and checklists; export a backup first if you need them.
 
 ## Files
 

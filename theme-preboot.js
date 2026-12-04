@@ -1,9 +1,12 @@
 /**
  * @fileoverview Theme preboot — synchronous setup before first paint.
  *
- * - Applies the system theme synchronously to prevent a flash of the wrong
- *   theme (FOUC). It must not read application LocalStorage: per ADR-005 user
- *   settings belong to the storage facade, which applies a saved theme later.
+ * - Applies the chosen theme synchronously to prevent a flash of the wrong
+ *   theme (FOUC), so it also survives a reload. It reads only the plaintext
+ *   theme preference `tdc.theme` (ADR-021, written by
+ *   `infrastructure/storage/theme-preference-store.js`; this classic script
+ *   cannot import it, so the key and values are repeated here). Any other value
+ *   falls back to the device theme. No other LocalStorage key is read.
  * - SEC-010: refuses to render inside a frame. `frame-ancestors` cannot be set
  *   from a `<meta>` CSP, so on static hosts that cannot send headers this guard
  *   is the clickjacking protection. `critical.css` hides a framed document and
@@ -27,11 +30,14 @@
   }
 
   try {
-    var theme = window.matchMedia
-      ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-      : "light";
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.dataset.themeSetting = "system";
+    var setting = "system";
+    try {
+      var saved = window.localStorage.getItem("tdc.theme");
+      if (saved === "light" || saved === "dark" || saved === "system") setting = saved;
+    } catch (_storageError) {}
+    var prefersDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)").matches : false;
+    document.documentElement.dataset.theme = setting === "system" ? (prefersDark ? "dark" : "light") : setting;
+    document.documentElement.dataset.themeSetting = setting;
   } catch (_error) {
     document.documentElement.dataset.theme = "light";
   }
