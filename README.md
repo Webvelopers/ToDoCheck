@@ -35,7 +35,11 @@ For the best protection, have the host send the security headers the app expects
 ### Install and Use Offline
 
 - After the first visit, the app is cached and opens without a network connection.
-- Browsers that support installable web apps can install it (for example, the install icon in the address bar of Chrome or Edge, or **Add to Home Screen** in Safari on iOS).
+- Install it as an app from **Opciones → App → Instalar app**. Installing requires an HTTPS address (or `localhost`).
+  - **Chrome, Edge and Brave on Android or a computer:** the button opens the browser's install dialog.
+  - **Safari or Brave on iPhone and iPad:** the button shows the steps. Tap **Compartir** (in Brave, open the **•••** menu first), choose **Añadir a pantalla de inicio**, then **Añadir**. On iOS 16.3 or earlier, only Safari can do this.
+  - **Safari on a Mac:** **Archivo → Añadir al Dock**.
+- Once installed, the app opens full screen from its own icon, and the row shows **Instalada**.
 - A new version never replaces an open session: it takes effect after every app window or tab has been closed.
 
 ### How It Works

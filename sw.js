@@ -20,13 +20,17 @@
  * at build time; keep them adjacent and in this form.
  */
 
-const CACHE = "todocheck-b2daa364a798";
+const CACHE = "todocheck-ec8397a9752f";
 const ASSETS = [
   "index.html",
-  "app.BFXcTZlL.js",
-  "app.Dd1BI8bY.css",
+  "app.DCZc4V4L.js",
+  "app.D9o5lqtb.css",
   "critical.css",
   "favicon.svg",
+  "apple-touch-icon.png",
+  "icon-192.png",
+  "icon-512.png",
+  "icon-maskable-512.png",
   "theme-preboot.js",
   "manifest.json"
 ];
