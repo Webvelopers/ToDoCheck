@@ -1,0 +1,67 @@
+# Deploys the ToDoCheck production build to GitHub Pages.
+#
+# This repository holds the built app (static files only), so there is no
+# build step: the workflow stages the app files and publishes them.
+#
+# Supply chain (SEC-018): third-party actions are pinned to full commit SHAs;
+# the comment shows the release.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time; a newer push waits instead of cancelling a
+# deployment that is already in progress.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out the build
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Stage the app files
+        shell: bash
+        run: |
+          set -euo pipefail
+          for required in index.html sw.js manifest.json theme-preboot.js critical.css favicon.svg; do
+            test -f "$required" || { echo "::error::Missing $required"; exit 1; }
+          done
+          ls app.*.js app.*.css > /dev/null
+          mkdir _site
+          # Repository files (README, workflows, git data) are not part of the app.
+          find . -mindepth 1 -maxdepth 1 \
+            ! -name _site ! -name README.md ! -name '.*' \
+            -exec cp -R {} _site/ \;
+          ls -la _site
+
+      - name: Configure Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
