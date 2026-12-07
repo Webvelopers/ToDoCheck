@@ -11,7 +11,7 @@ This repository contains the ready-to-run production build: static files only, n
 
 ## Status
 
-Version `0.0.4-dev` is a development preview with the full interface: PIN screen, tasks, checklists and options (theme, security, encrypted backups, delete all data). Statistics are planned for version 0.5.
+Version `0.0.9-dev` is a development preview with the full interface: PIN screen, tasks, checklists and options (install the app, theme, text size, security, encrypted backups, delete all data). Statistics are planned for version 0.5.
 
 ## Run It on Your Computer
 
@@ -39,16 +39,16 @@ For the best protection, have the host send the security headers the app expects
   - **Chrome, Edge and Brave on Android or a computer:** the button opens the browser's install dialog.
   - **Safari or Brave on iPhone and iPad:** the button shows the steps. Tap **Compartir** (in Brave, open the **•••** menu first), choose **Añadir a pantalla de inicio**, then **Añadir**. On iOS 16.3 or earlier, only Safari can do this.
   - **Safari on a Mac:** **Archivo → Añadir al Dock**.
-- Once installed, the app opens full screen from its own icon, and the row shows **Instalada**.
-- A new version never replaces an open session: it takes effect after every app window or tab has been closed.
+- Once installed, the app opens full screen from its own icon. The row then shows a green check, **App instalada** and the version (for example **Versión 0.0.9**); before installing, the version is under the row.
+- When a new version is published, the app shows **Nueva versión disponible**. **Actualizar** saves your changes, switches to the new version and asks for your PIN again; **Más tarde** keeps the current version, and **Opciones → App → Actualizar a la nueva versión** stays available. Without a choice, the new version starts once every app window or tab has been closed.
 
 ### How It Works
 
 1. **First start:** create a 6-digit PIN and repeat it. Each time you open the app, unlock it with that PIN. The app locks itself after a period of inactivity (5 minutes by default).
 2. **Wrong PINs:** after the third mistake, the next attempt waits 30 seconds, then 1, 5, 15 and 30 minutes, then 1 hour. The wait continues after a reload; only the right PIN resets it.
 3. **Tareas (tasks):** press **+** to add a task with a title, optional notes, a priority, an optional due date and a status. The tiles at the top filter pending, in-progress and completed tasks; tap a task's circle to move it forward, tap the task to edit or delete it.
-4. **Listas (checklists):** create a list and add up to 200 items. Check items as you go and follow the progress ring. When you are done, **reset** the list: all checks are cleared, the items stay, and the run counter goes up by one.
-5. **Opciones (options):** choose the theme (Sol, Luna or Tierra, kept after a reload), change the PIN, set the auto-lock time, export or import an encrypted backup, or delete all data.
+4. **Listas (checklists):** create a list and add up to 200 items. Check items as you go and follow the progress ring; in **Editar**, tap an item to change its text. When you are done, **reset** the list: all checks are cleared, the items stay, and the run counter goes up by one.
+5. **Opciones (options):** choose the theme (Sol, Luna or Tierra, kept after a reload), make the text smaller or larger with **−** and **+** (90 to 140 %, also on the PIN screen), change the PIN, set the auto-lock time, export or import an encrypted backup, or delete all data.
 
 > **Keep your PIN safe.** The PIN is never stored. If you forget it, your data cannot be recovered without a backup.
 
@@ -58,7 +58,7 @@ For the best protection, have the host send the security headers the app expects
 - Your data is encrypted (AES-GCM 256) and unlocked with your PIN. A short PIN protects against casual access to the device, not against someone who copies your browser profile; a longer PIN is stronger.
 - Data is stored per browser and per site address. Another browser, another device, or another address (for example `localhost` instead of `127.0.0.1`) starts empty.
 - A backup file is encrypted with its own 6-digit PIN. Keep the file somewhere safe: whoever gets it can try every PIN offline.
-- The failed-PIN counter and the chosen theme are stored without encryption, because they are needed before unlocking. They contain none of your tasks or checklists.
+- The failed-PIN counter, the chosen theme and the text size are stored without encryption, because they are needed before unlocking. They contain none of your tasks or checklists.
 - Clearing the browser's site data deletes your tasks and checklists; export a backup first if you need them.
 
 ## Files

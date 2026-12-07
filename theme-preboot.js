@@ -6,7 +6,13 @@
  *   theme preference `tdc.theme` (ADR-021, written by
  *   `infrastructure/storage/theme-preference-store.js`; this classic script
  *   cannot import it, so the key and values are repeated here). Any other value
- *   falls back to the device theme. No other LocalStorage key is read.
+ *   falls back to the device theme.
+ * - Applies the text size (ADR-022) from the plaintext preference
+ *   `tdc.fontScale` (written by
+ *   `infrastructure/storage/font-scale-preference-store.js`; key and values
+ *   repeated here) as `data-font-scale`, so the launch and PIN screens use it
+ *   too. Any other value leaves the design size. No other LocalStorage key is
+ *   read.
  * - SEC-010: refuses to render inside a frame. `frame-ancestors` cannot be set
  *   from a `<meta>` CSP, so on static hosts that cannot send headers this guard
  *   is the clickjacking protection. `critical.css` hides a framed document and
@@ -41,6 +47,13 @@
   } catch (_error) {
     document.documentElement.dataset.theme = "light";
   }
+
+  try {
+    var scale = window.localStorage.getItem("tdc.fontScale");
+    if (scale === "90" || scale === "100" || scale === "110" || scale === "120" || scale === "130" || scale === "140") {
+      document.documentElement.dataset.fontScale = scale;
+    }
+  } catch (_fontScaleError) {}
 
   try {
     var manifestLink = document.createElement("link");
