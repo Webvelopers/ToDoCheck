@@ -11,7 +11,7 @@ This repository contains the ready-to-run production build: static files only, n
 
 ## Status
 
-Version `0.0.20-dev` is a development preview with the full interface: PIN screen, weekly summary, tasks, checklists and options (install the app, theme, text size, security, encrypted backups, delete all data). The app opens on **Resumen**, the first tab, with the tasks and lists completed each week for the last 8 weeks and your streak.
+Version `0.0.21-dev` is a development preview with the full interface: PIN screen, weekly summary, tasks, checklists and options (install the app, theme, text size, security, encrypted backups, delete all data). The app opens on **Resumen**, the first tab, with the tasks and lists completed each week for the last 8 weeks and your streak.
 
 ## Run It on Your Computer
 
