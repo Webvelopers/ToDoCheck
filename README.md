@@ -11,7 +11,7 @@ This repository contains the ready-to-run production build: static files only, n
 
 ## Status
 
-Version `0.0.13-dev` is a development preview with the full interface: PIN screen, tasks, checklists and options (install the app, theme, text size, security, encrypted backups, delete all data). Statistics are planned for version 0.5.
+Version `0.0.14-dev` is a development preview with the full interface: PIN screen, tasks, checklists and options (install the app, theme, text size, security, encrypted backups, delete all data). Statistics are planned for version 0.5.
 
 ## Run It on Your Computer
 
@@ -56,6 +56,7 @@ For the best protection, have the host send the security headers the app expects
 
 - Everything stays in your browser's storage on this device. Nothing is sent to a server, and there is no account, tracking, or telemetry.
 - Your data is encrypted (AES-GCM 256) and unlocked with your PIN. A short PIN protects against casual access to the device, not against someone who copies your browser profile; a longer PIN is stronger.
+- You can keep the app open in several tabs, or installed and in a tab: each one shows what the others save, and a tab with an older copy never overwrites newer data.
 - Data is stored per browser and per site address. Another browser, another device, or another address (for example `localhost` instead of `127.0.0.1`) starts empty.
 - A backup file is encrypted with its own 6-digit PIN. Keep the file somewhere safe: whoever gets it can try every PIN offline.
 - The failed-PIN counter, the chosen theme and the text size are stored without encryption, because they are needed before unlocking. They contain none of your tasks or checklists.
