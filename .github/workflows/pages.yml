@@ -22,17 +22,19 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Two jobs, as in GitHub's Pages starter: the deploy job starts after the
+# upload job has finished, so the artifact is listed when it looks for it. A
+# single job failed now and then with "No artifacts named github-pages"; the
+# deploy is also retried once, 30 seconds later.
 jobs:
-  deploy:
-    name: Deploy
+  upload:
+    name: Upload
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # configure-pages reads the Pages settings.
     permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      contents: read
+      pages: read
     steps:
       - name: Check out the build
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -62,6 +64,28 @@ jobs:
         with:
           path: _site
 
+  deploy:
+    name: Deploy
+    needs: upload
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
+    steps:
       - name: Deploy
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - name: Wait before retrying
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+
+      - name: Deploy (retry)
+        id: retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

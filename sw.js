@@ -22,10 +22,10 @@
  * at build time; keep them adjacent and in this form.
  */
 
-const CACHE = "todocheck-102855b3e02b";
+const CACHE = "todocheck-30094a4ca5f9";
 const ASSETS = [
   "index.html",
-  "app.BC_6EqOK.js",
+  "app.DNb7jgmV.js",
   "app.-q832aVJ.css",
   "critical.css",
   "favicon.svg",
