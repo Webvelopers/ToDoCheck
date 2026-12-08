@@ -15,16 +15,18 @@
  *   (e.g. a GitHub Pages user site).
  * - Only the exact `{ action: "skipWaiting" }` message from a page of this
  *   origin activates a waiting worker.
+ * - A tap on an alarm notification (ADR-027) only brings the app to the
+ *   front, or opens it at its scope; the notification carries no data.
  *
  * `scripts/update-sw-cache.js` rewrites the CACHE and ASSETS constants below
  * at build time; keep them adjacent and in this form.
  */
 
-const CACHE = "todocheck-fe9dbcaa792b";
+const CACHE = "todocheck-6dd4a81a56c3";
 const ASSETS = [
   "index.html",
-  "app.DnHOqnsu.js",
-  "app.Cdx7VygP.css",
+  "app.DNInkLx7.js",
+  "app.9nxnAasn.css",
   "critical.css",
   "favicon.svg",
   "apple-touch-icon.png",
@@ -107,6 +109,17 @@ self.addEventListener("fetch", (event) => {
 
   event.respondWith(
     matchInAppCache(request).then((cached) => cached || fetch(request))
+  );
+});
+
+// Alarm notification (ADR-027): bring the open app to the front, or open it.
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((windows) => {
+      const open = windows.find((client) => client.url.startsWith(self.registration.scope));
+      return open ? open.focus() : self.clients.openWindow(self.registration.scope);
+    })
   );
 });
 

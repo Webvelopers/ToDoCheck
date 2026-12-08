@@ -11,7 +11,7 @@ This repository contains the ready-to-run production build: static files only, n
 
 ## Status
 
-Version `0.0.10-dev` is a development preview with the full interface: PIN screen, tasks, checklists and options (install the app, theme, text size, security, encrypted backups, delete all data). Statistics are planned for version 0.5.
+Version `0.0.12-dev` is a development preview with the full interface: PIN screen, tasks, checklists and options (install the app, theme, text size, security, encrypted backups, delete all data). Statistics are planned for version 0.5.
 
 ## Run It on Your Computer
 
@@ -46,9 +46,9 @@ For the best protection, have the host send the security headers the app expects
 
 1. **First start:** create a 6-digit PIN and repeat it. Each time you open the app, unlock it with that PIN. The app locks itself after a period of inactivity (5 minutes by default).
 2. **Wrong PINs:** after the third mistake, the next attempt waits 30 seconds, then 1, 5, 15 and 30 minutes, then 1 hour. The wait continues after a reload; only the right PIN resets it.
-3. **Tareas (tasks):** press **+** to add a task with a title, optional notes, a priority, an optional due date, time and alarm (it beeps while the app is open), and a status. The tiles at the top filter pending, in-progress and completed tasks; tasks with the nearest due date come first, and overdue ones say **Vencida**; **Buscar** filters tasks by title or notes, and lists by name or items; tap a task's circle to move it forward, tap the task to edit or delete it. After a delete, **Deshacer** brings it back for a few seconds. In a list, **Editar** lets you rename items, move them up or down, and delete them.
+3. **Tareas (tasks):** press **+** to add a task with a title, optional notes, a priority, an optional due date, time and alarm, and a status. The alarm beeps while the app is open; with the app closed nothing can ring, so after every PIN the app lists each task whose alarm time has passed, however old, until you tap **Completar** or turn its alarm off. The tiles at the top filter pending, in-progress and completed tasks; tasks with the nearest due date come first, and overdue ones say **Vencida**; **Buscar** filters tasks by title or notes, and lists by name or items; tap a task's circle to move it forward, tap the task to edit or delete it. After a delete, **Deshacer** brings it back for a few seconds. In a list, **Editar** lets you rename items, move them up or down, and delete them.
 4. **Listas (checklists):** create a list and add up to 200 items. Check items as you go and follow the progress ring; in **Editar**, tap an item to change its text. When you are done, **reset** the list: all checks are cleared, the items stay, and the run counter goes up by one.
-5. **Opciones (options):** choose the theme (Sol, Luna or Tierra, kept after a reload), make the text smaller or larger with **−** and **+** (90 to 140 %, also on the PIN screen), change the PIN, set the auto-lock time, see your last backup and whether the browser keeps your data, export or import an encrypted backup, or delete all data. With data and no backup in 14 days, an orange dot on **Opciones** reminds you to export one.
+5. **Opciones (options):** choose the theme (Sol, Luna or Tierra, kept after a reload), make the text smaller or larger with **−** and **+** (90 to 140 %, also on the PIN screen), change the PIN, set the auto-lock time, see your last backup and whether the browser keeps your data, turn on **Avisos del sistema** (a system notification for alarms, without the task title, while the app is open in the background), export or import an encrypted backup, or delete all data. With data and no backup in 14 days, an orange dot on **Opciones** reminds you to export one.
 
 > **Keep your PIN safe.** The PIN is never stored. If you forget it, your data cannot be recovered without a backup.
 
