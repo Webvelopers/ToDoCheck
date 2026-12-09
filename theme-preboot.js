@@ -50,7 +50,9 @@
 
   try {
     var scale = window.localStorage.getItem("tdc.fontScale");
-    if (scale === "90" || scale === "100" || scale === "110" || scale === "120" || scale === "130" || scale === "140") {
+    // 130 and 140 % of earlier versions show as the largest size, 120 % (ADR-040).
+    if (scale === "130" || scale === "140") scale = "120";
+    if (scale === "70" || scale === "80" || scale === "90" || scale === "100" || scale === "110" || scale === "120") {
       document.documentElement.dataset.fontScale = scale;
     }
   } catch (_fontScaleError) {}
