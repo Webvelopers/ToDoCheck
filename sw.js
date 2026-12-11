@@ -22,11 +22,11 @@
  * at build time; keep them adjacent and in this form.
  */
 
-const CACHE = "todocheck-a2ebdbd72790";
+const CACHE = "todocheck-a0cbf8e103e9";
 const ASSETS = [
   "index.html",
-  "app.DkiDVhHy.js",
-  "app.GnjaKCKu.css",
+  "app.DPP61mkF.js",
+  "app.B7uEeweQ.css",
   "critical.css",
   "favicon.svg",
   "apple-touch-icon.png",
