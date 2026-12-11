@@ -11,7 +11,7 @@ This repository contains the ready-to-run production build: static files only, n
 
 ## Status
 
-Version `0.0.38-dev` is a development preview with the full interface: PIN screen, weekly summary, tasks, checklists and options (install the app, theme, text size, security, encrypted backups, delete all data). The app opens on **Resumen**, the first tab, with your tasks by status, your lists, and the tasks and lists completed each week for the last 8 weeks. On phones the tabs are at the bottom; on an iPad in landscape, a laptop or a desktop they move to a side bar, and **Resumen** shows **Tareas y listas** and **Actividad** in two equal columns. The app is made for phones in portrait: a phone turned sideways shows **Gira el teléfono**, and **Seguir en horizontal** keeps landscape until the next reload.
+Version `0.0.39-dev` is a development preview with the full interface: PIN screen, weekly summary, tasks, checklists and options (install the app, theme, text size, security, encrypted backups, delete all data). The app opens on **Resumen**, the first tab, with your tasks by status, your lists, and the tasks and lists completed each week for the last 8 weeks. On phones the tabs are at the bottom; on an iPad in landscape, a laptop or a desktop they move to a side bar, and **Resumen** shows **Tareas y listas** and **Actividad** in two equal columns. The app is made for phones in portrait: a phone turned sideways shows **Gira el teléfono**, and **Seguir en horizontal** keeps landscape until the next reload.
 
 ## Run It on Your Computer
 
